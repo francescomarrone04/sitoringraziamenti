@@ -300,6 +300,224 @@ body {
   fill: var(--ceralacca);
 }
 
+.bottone-foto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 10px 20px;
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--inchiostro);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bottone-foto:hover {
+  background: #f6efdc;
+}
+
+.bottone-foto:focus-visible,
+.chiudi:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.bottone-foto svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Percorso fotografico ---------- */
+.galleria {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: rgba(4, 8, 6, 0.94);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.galleria.visibile {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease;
+}
+
+.chiudi {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(201, 162, 74, 0.6);
+  border-radius: 50%;
+  background: rgba(7, 11, 9, 0.6);
+  cursor: pointer;
+}
+
+.chiudi svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #e8dcc0;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* telefono: scritta sopra, foto sotto. Schermo largo: scritta a lato */
+.palco {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 84px 24px 40px;
+  gap: 24px;
+  transition: opacity 0.6s ease;
+}
+
+.didascalia {
+  min-height: 3.6em;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7.5vw, 2.8rem);
+  line-height: 1.2;
+  color: #ee6a60;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.didascalia.vista {
+  opacity: 1;
+  transform: none;
+}
+
+.pista {
+  position: relative;
+  flex: 1;
+}
+
+.polaroid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 10px 10px 30px;
+  background: #fffdf7;
+  border-radius: 3px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -50%) translateX(var(--x, 110vw)) rotate(var(--r, 0deg));
+  transition: transform 0.85s cubic-bezier(.25, .8, .25, 1);
+}
+
+.polaroid img {
+  display: block;
+  height: clamp(190px, 40vh, 340px);
+  width: auto;
+}
+
+.polaroid.entra { --x: 110vw; }
+.polaroid.centro { --x: 0px; }
+.polaroid.esce { --x: -110vw; }
+
+@media (min-width: 820px) {
+  .palco {
+    flex-direction: row;
+    align-items: center;
+    padding: 40px 6vw;
+    gap: 4vw;
+  }
+  .didascalia {
+    flex: 0 0 34%;
+    min-height: 0;
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  }
+  .pista {
+    align-self: stretch;
+  }
+  .polaroid img {
+    height: clamp(260px, 52vh, 420px);
+  }
+}
+
+/* fine: collage completo + rivedi */
+.finale {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 72px 0 32px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.galleria.alla-fine .finale {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease;
+}
+
+.galleria.alla-fine .palco {
+  opacity: 0;
+}
+
+.finale-scorri {
+  width: 100%;
+  max-width: 1130px;
+  padding: 0 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.finale-scorri:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.finale-scorri img {
+  display: block;
+  height: min(52vh, 393px);
+  width: auto;
+  max-width: none;
+  border-radius: 6px;
+}
+
+@media (min-width: 1130px) {
+  .finale-scorri img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.bottone-foto.chiaro {
+  color: #e8dcc0;
+}
+
+.bottone-foto.chiaro:hover {
+  background: rgba(201, 162, 74, 0.15);
+}
+
 /* ---------- Fasi dell'apertura ---------- */
 .aperta .busta-posizione {
   transform: translateY(var(--scendi, 0px));

@@ -22,7 +22,7 @@
 
     <div class="busta-posizione" id="posizione">
       <div class="busta-oscilla" id="oscilla">
-        <button class="busta" id="busta" type="button" aria-label="Apri la busta">
+        <div class="busta" id="busta" role="button" tabindex="0" aria-label="Apri la busta">
           <span class="busta-retro"></span>
 
           <span class="lettera" id="lettera">
@@ -35,6 +35,10 @@
               <span class="firma">— Da Francy
                 <svg class="cuore" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
               </span>
+              <button class="bottone-foto" id="apriFoto" type="button" tabindex="-1">
+                Guarda com'è andata
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+              </button>
             </span>
           </span>
 
@@ -53,12 +57,34 @@
           <span class="sigillo" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
           </span>
-        </button>
+        </div>
       </div>
     </div>
 
     <p class="suggerimento" id="suggerimento">Tocca la busta</p>
   </main>
+
+  <!-- percorso fotografico: prima la scritta, poi le foto una alla volta -->
+  <div class="galleria" id="galleria" role="dialog" aria-modal="true" aria-label="Il mio percorso">
+    <button class="chiudi" id="chiudiFoto" type="button" aria-label="Chiudi le foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+    </button>
+
+    <div class="palco" id="palco">
+      <p class="didascalia" id="didascalia" aria-live="polite"></p>
+      <div class="pista" id="pista" aria-hidden="true"></div>
+    </div>
+
+    <div class="finale" id="finale">
+      <div class="finale-scorri" tabindex="0" aria-label="Collage completo, scorri di lato">
+        <img src="foto-percorso.jpg" width="1090" height="393" alt="Collage di foto dall'infanzia a oggi, con le scritte «Eri partito bene....» e «Poi nel percorso qualcosa deve essere successo...»">
+      </div>
+      <button class="bottone-foto chiaro" id="rivedi" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        Rivedi
+      </button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

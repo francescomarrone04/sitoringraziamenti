@@ -63,8 +63,10 @@ function apri() {
   if (aperta) return;
   aperta = true;
 
-  busta.setAttribute("aria-label", "Lettera aperta");
-  busta.setAttribute("aria-disabled", "true");
+  // da qui in poi la busta non è più un pulsante
+  busta.removeAttribute("role");
+  busta.removeAttribute("tabindex");
+  busta.removeAttribute("aria-label");
   intro.classList.add("nascosto");
   suggerimento.classList.add("nascosto");
 
@@ -78,10 +80,128 @@ function apri() {
     calcolaLettera(bustaTop);
     scena.classList.add("lettura");
     inLettura = true;
+    document.getElementById("apriFoto").tabIndex = 0;
   }, 1500);
 }
 
 busta.addEventListener("click", apri);
+busta.addEventListener("keydown", (e) => {
+  if (!aperta && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    apri();
+  }
+});
+
+/* ---------- Percorso fotografico ---------- */
+// Ogni capitolo: prima la scritta, poi le sue foto una alla volta.
+const CAPITOLI = [
+  {
+    scritta: "Eri partito bene....",
+    foto: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
+  },
+  {
+    scritta: "Poi nel percorso qualcosa deve essere successo...",
+    foto: ["14", "15", "16", "17", "18", "19", "20"]
+  }
+];
+
+const TEMPO_FOTO = 1500;    // ogni quanto entra una nuova foto (ms)
+const TEMPO_SCRITTA = 1600; // pausa dopo che compare la scritta (ms)
+
+const apriFoto = document.getElementById("apriFoto");
+const galleria = document.getElementById("galleria");
+const chiudiFoto = document.getElementById("chiudiFoto");
+const didascalia = document.getElementById("didascalia");
+const pista = document.getElementById("pista");
+const rivedi = document.getElementById("rivedi");
+const finaleScorri = document.querySelector(".finale-scorri");
+
+let giro = 0; // cambia a ogni avvio/chiusura per fermare la sequenza in corso
+
+// precarica le foto così non "saltano" durante l'animazione
+CAPITOLI.forEach((c) => c.foto.forEach((n) => { new Image().src = `foto/${n}.jpg`; }));
+
+const attendi = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const doppioFrame = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+
+async function avviaSequenza() {
+  const mio = ++giro;
+  const attivo = () => mio === giro;
+
+  galleria.classList.remove("alla-fine");
+  pista.innerHTML = "";
+  didascalia.classList.remove("vista");
+  let precedente = null;
+
+  for (const capitolo of CAPITOLI) {
+    // 1) la scritta (prima esce l'ultima foto del capitolo precedente)
+    if (precedente) {
+      const vecchia = precedente;
+      vecchia.classList.replace("centro", "esce");
+      setTimeout(() => vecchia.remove(), 1000);
+      precedente = null;
+    }
+    didascalia.classList.remove("vista");
+    await attendi(800);
+    if (!attivo()) return;
+    didascalia.textContent = capitolo.scritta;
+    didascalia.classList.add("vista");
+    await attendi(TEMPO_SCRITTA);
+    if (!attivo()) return;
+
+    // 2) le foto, una alla volta, da destra a sinistra
+    for (const n of capitolo.foto) {
+      const p = document.createElement("div");
+      p.className = "polaroid entra";
+      p.style.setProperty("--r", (Math.random() * 8 - 4).toFixed(1) + "deg");
+      const img = document.createElement("img");
+      img.src = `foto/${n}.jpg`;
+      img.alt = "";
+      p.appendChild(img);
+      pista.appendChild(p);
+
+      await doppioFrame();
+      if (!attivo()) return;
+      p.classList.replace("entra", "centro");
+      if (precedente) {
+        const vecchia = precedente;
+        vecchia.classList.replace("centro", "esce");
+        setTimeout(() => vecchia.remove(), 1000);
+      }
+      precedente = p;
+      await attendi(TEMPO_FOTO);
+      if (!attivo()) return;
+    }
+  }
+
+  // 3) l'ultima foto esce e compare il collage completo
+  if (precedente) precedente.classList.replace("centro", "esce");
+  await attendi(700);
+  if (!attivo()) return;
+  finaleScorri.scrollLeft = 0;
+  galleria.classList.add("alla-fine");
+}
+
+function mostraFoto(e) {
+  e.stopPropagation();
+  galleria.classList.add("visibile");
+  chiudiFoto.focus();
+  avviaSequenza();
+}
+
+function nascondiFoto() {
+  giro++; // ferma la sequenza
+  galleria.classList.remove("visibile", "alla-fine");
+  setTimeout(() => { pista.innerHTML = ""; didascalia.classList.remove("vista"); }, 400);
+  apriFoto.focus();
+}
+
+apriFoto.addEventListener("click", mostraFoto);
+chiudiFoto.addEventListener("click", nascondiFoto);
+rivedi.addEventListener("click", avviaSequenza);
+galleria.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") nascondiFoto();
+});
 
 // se si ruota il telefono o si ridimensiona la finestra
 let ritardo;
