@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b09">
+  <title>Grazie!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lora:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- pioggia di 0 e 1 (riempita da script.js all'apertura) -->
+  <div class="pioggia" id="pioggia" aria-hidden="true"></div>
+
+  <main class="scena">
+    <div class="intro" id="intro">
+      <svg class="tocco" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
+      <p>Una lettera per te</p>
+    </div>
+
+    <div class="busta-posizione" id="posizione">
+      <div class="busta-oscilla" id="oscilla">
+        <button class="busta" id="busta" type="button" aria-label="Apri la busta">
+          <span class="busta-retro"></span>
+
+          <span class="lettera" id="lettera">
+            <span class="lettera-contenuto" id="contenuto">
+              <svg class="lettera-tocco" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
+              <span class="titolo">Grazie mille per essere venuto!</span>
+              <span class="filetto"></span>
+              <span class="testo">Se sei qui, vuol dire che ti voglio bene e sei parte di questa incredibile famiglia.</span>
+              <span class="ps">P.S. Se ti si rompe il computer, non te lo aggiusto!</span>
+              <span class="firma">— Da Francy
+                <svg class="cuore" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
+              </span>
+            </span>
+          </span>
+
+          <span class="busta-fronte"></span>
+
+          <span class="etichetta">
+            <svg class="alloro" viewBox="0 0 190 52" aria-hidden="true">
+              <g><ellipse cx="22" cy="40" rx="9" ry="3.6" transform="rotate(-35 22 40)"/><ellipse cx="14" cy="30" rx="9" ry="3.6" transform="rotate(-70 14 30)"/><ellipse cx="34" cy="46" rx="9" ry="3.6" transform="rotate(-10 34 46)"/><ellipse cx="12" cy="18" rx="8" ry="3.2" transform="rotate(-95 12 18)"/><path class="ramo" d="M40 48 C20 44 8 32 10 10"/></g>
+              <g transform="translate(190 0) scale(-1 1)"><ellipse cx="22" cy="40" rx="9" ry="3.6" transform="rotate(-35 22 40)"/><ellipse cx="14" cy="30" rx="9" ry="3.6" transform="rotate(-70 14 30)"/><ellipse cx="34" cy="46" rx="9" ry="3.6" transform="rotate(-10 34 46)"/><ellipse cx="12" cy="18" rx="8" ry="3.2" transform="rotate(-95 12 18)"/><path class="ramo" d="M40 48 C20 44 8 32 10 10"/></g>
+            </svg>
+            <span class="etichetta-testo">Aprire</span>
+          </span>
+
+          <span class="patta"></span>
+
+          <span class="sigillo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <p class="suggerimento" id="suggerimento">Tocca la busta</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
